@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jiju!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Page 1 - Cake */
+        #page1 {
+            position: relative;
+        }
+
+        .countdown {
+            font-size: 80px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+        
+        .birthday-title {
+    	    text-align: center;
+            font-size: 55px;
+            color: yellow;
+            margin-top: -40px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
+
+
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+        }
+
+        .cake {
+            width: 280px;
+            height: 180px;
+            background: linear-gradient(to bottom, #ff69b4 0%, #ff1493 100%);
+            border-radius: 20px 20px 0 0;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 10%;
+            right: 10%;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 -5px 0 #ffb6c1;
+        }
+
+        .cake::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 5%;
+            right: 5%;
+            height: 12px;
+            background: #fff;
+            opacity: 0.3;
+        }
+
+        .cake-layer {
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 90px;
+            background: linear-gradient(to bottom, #ffd700 0%, #ffa500 100%);
+            border-radius: 10px;
+        }
+
+        .candles {
+            position: absolute;
+            top: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            width: 220px;
+            justify-content: center;
+        }
+
+        .candle {
+            width: 12px;
+            height: 60px;
+            background: linear-gradient(to bottom, #ff6b6b, #ee5a6f);
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(circle, #fff 0%, #ffd700 30%, #ff6b00 70%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+            transition: opacity 0.5s;
+        }
+
+        .candle.blown-out .flame {
+            opacity: 0;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.05) translateY(-2px); }
+        }
+
+        .wish-text {
+            font-size: 48px;
+            color: pink;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            opacity: 0;
+            transition: opacity 1s;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        .wish-text.show {
+            opacity: 1;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            color: white;
+            font-size: 18px;
+            animation: bounce 2s infinite;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .scroll-hint.show {
+            opacity: 1;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Page 2 - Letter */
+        #page2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .letter-container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            line-height: 1.8;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .letter-container p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 40px;
+            font-size: 20px;
+        }
+
+        /* Page 3 - Memes */
+        #page3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .memes-title {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .memes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .meme-placeholder {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            transition: transform 0.3s;
+        }
+
+        .meme-placeholder:hover {
+            transform: scale(1.05);
+        }
+
+        .meme-placeholder img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .placeholder-text {
+            font-size: 24px;
+            color: #999;
+            text-align: center;
+        }
+
+        /* Page 4 - Ending */
+        #page4 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ending-content {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        .fireworks-btn {
+            padding: 15px 30px;
+            font-size: 22px;
+            font-weight: bold;
+            background: #ffcc00;
+            color: #333;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 30px;
+        }
+
+        .fireworks-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255,255,255,0.8);
+        }
+
+        /* Canvas covers the screen when triggered */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            display: none;
+            background: rgba(0,0,0,0.9);
+            z-index: 999;
+        }
+
+
+        .ending-title {
+            font-size: 56px;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s;
+        }
+
+        .ending-message {
+            font-size: 24px;
+            color: white;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            animation: fadeInUp 1.5s;
+        }
+
+        .balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 80px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .balloon:nth-child(1) { left: 10%; background: #ff6b6b; animation-delay: 0s; }
+        .balloon:nth-child(2) { left: 25%; background: #4ecdc4; animation-delay: 1s; }
+        .balloon:nth-child(3) { left: 40%; background: #ffe66d; animation-delay: 2s; }
+        .balloon:nth-child(4) { left: 60%; background: #a8e6cf; animation-delay: 1.5s; }
+        .balloon:nth-child(5) { left: 75%; background: #ff8b94; animation-delay: 0.5s; }
+        .balloon:nth-child(6) { left: 90%; background: #c7ceea; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(10deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatHeart 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .letter-container {
+                padding: 30px;
+                font-size: 16px;
+            }
+            .countdown {
+                font-size: 60px;
+            }
+            .memes-title, .ending-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Cake & Countdown -->
+    <div id="page1" class="page">
+        <h1 class="birthday-title">🎉 Happy Birthdayy Jijuu :) ! 🎉</h1>
+        <div class="wish-text" id="wishText">✨ Make a Wish! ✨</div>
+        <div class="countdown" id="countdown">3</div>
+        <div class="cake-container">
+            <div class="candles">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+            <div class="cake">
+                <div class="cake-layer"></div>
+            </div>
+        </div>
+        
+        <div class="scroll-hint" id="scrollHint">Scroll down to continue ↓</div>
+    </div>
+
+    <!-- Page 2: Letter -->
+    <div id="page2" class="page">
+        <div class="letter-container">
+            <p><strong>Dear Jiju,</strong></p>
+            <p>Happy Birthday to the sweetest, kindest, funniest, most unexpectedly-wise man I know. Considering you are the one person who somehow manages to keep Didi sane without losing saare sar ke baal, immense respect for you.</p>
+            <p>I can't believe February is almost here ie the time when you officially become part of our crazy little Gupta family. Honestly though, you've felt like family since that first meetup in Parsvanath Greenville ka living room. From awkward silences to didi se ladai, you've always managed to make peace between all the involved parties just by being calm, caring, and always ready with a joke (they aren't always funny btw).</p>
+            <p>I genuinely love you a lot, Jiju. You are the elder brother I always wanted, the "Madhya Marg" in our lives, the perfect mix of older authoritative figure I'm scared of yet close enough to rant random stuff to. You're the only person who can convince me to eat fruits I absolutely do NOT want to eat. At this point, I've accepted that my fate involves vitamin C whether I want it or not.</p>
+            <p>Thank you for always being there for me, from being the brother that I got mesmerized watching use JIRA to randomly dropping at campus just because I was sad. From listening to my boys are mean rants to guiding me out in the tech world. ❤️</p>
+            <p>You've also made Didi happier than I've ever seen her, and for that alone, I'm forever grateful but along with that comes a safe space for me, someone I can annoy, tease, trouble and rely on all without being disowned (hopefully).</p>
+            <p>So here's to you, Jiju. May this year bring you love, laughter, and infinite Ghaziabad–Shalimar Bagh drives. May you get untapped success and everything you wish for cause you deserve it way more (also so I get to use more of your credit cards).</p>
+            <p><strong>Happy Birthday, Jiju. Love you more than you know.</strong></p>
+            <p class="signature">-Your adopted kid</p>
+        </div>
+    </div>
+
+    <!-- Page 3: Memes -->
+    <div id="page3" class="page">
+        <h2 class="memes-title">The Meme Collection 😂</h2>
+        <div class="memes-grid">
+            <div class="meme-placeholder">
+                <img src="meme1.png">
+	    </div>
+            <div class="meme-placeholder">
+               <img src="meme2.png">
+
+            </div>
+            <div class="meme-placeholder">
+                <img src="meme3.png">
+
+            </div>
+            <div class="meme-placeholder">
+                <img src="meme4.png">
+
+            </div>
+            <div class="meme-placeholder">
+                <img src="meme5.png">
+
+            </div>
+            <div class="meme-placeholder">
+                <img src="meme6.png">
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Creative Ending -->
+    <div id="page4" class="page">
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        <div class="hearts-container" id="heartsContainer"></div>
+        <div class="ending-content">
+            <h1 class="ending-title">Cheers to You, Jiju! 🎉</h1>
+            <p class="ending-message">
+                Here's to more adventures, more laughs, more credit card swipes (yours, not mine), and more vitamin C battles. You're stuck with us forever now! 💕
+            <button id="fireworksBtn" class="fireworks-btn">Light it up! 🎆</button>
+            <canvas id="fireworksCanvas"></canvas>
+
+            </p>
+            <p class="ending-message" style="font-size: 20px; margin-top: 30px;">
+                P.S. - This website was made with love (and a little bit of Claude's help) 😄
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown and candle blow out
+        let count = 3;
+        const countdownEl = document.getElementById('countdown');
+        const wishText = document.getElementById('wishText');
+        const scrollHint = document.getElementById('scrollHint');
+        const candles = document.querySelectorAll('.candle');
+
+        const countdownInterval = setInterval(() => {
+            count--;
+            if (count > 0) {
+                countdownEl.textContent = count;
+            } else {
+                clearInterval(countdownInterval);
+                countdownEl.style.opacity = '0';
+                
+                // Blow out candles one by one
+                candles.forEach((candle, index) => {
+                    setTimeout(() => {
+                        candle.classList.add('blown-out');
+                    }, index * 200);
+                });
+
+                // Show wish text after candles are out
+                setTimeout(() => {
+                    wishText.classList.add('show');
+                    scrollHint.classList.add('show');
+                }, 1500);
+            }
+        }, 1000);
+
+        // Create floating hearts on the last page
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 500);
+        const canvas = document.getElementById("fireworksCanvas");
+        const ctx = canvas.getContext("2d");
+        const btn = document.getElementById("fireworksBtn");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let fireworks = [];
+        let animation;
+
+        btn.addEventListener("click", () => {
+            canvas.style.display = "block";
+            startFireworks();
+            setTimeout(() => {
+                cancelAnimationFrame(animation);
+                canvas.style.display = "none";
+                fireworks = [];
+            }, 8000); // Show for 5 seconds
+        });
+
+        function startFireworks() {
+            function Firework() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetX = Math.random() * canvas.width;
+                this.targetY = Math.random() * (canvas.height / 2);
+                this.size = 3;
+                this.speed = 3;
+                this.exploded = false;
+                this.particles = [];
+            }
+
+            Firework.prototype.update = function () {
+                const dx = this.targetX - this.x;
+                const dy = this.targetY - this.y;
+
+                this.x += dx * 0.03;
+                this.y += dy * 0.03;
+
+                if (Math.abs(dx) < 6 && Math.abs(dy) < 6) this.explode();
+            };
+
+            Firework.prototype.explode = function () {
+                this.exploded = true;
+                for (let i = 0; i < 30; i++) {
+                    this.particles.push({
+                    x: this.x,
+                    y: this.y,
+                    angle: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 4 + 1,
+                    size: Math.random() * 3 + 1,
+                    alpha: 1
+                    });
+                }
+            };
+
+            function animate() {
+                animation = requestAnimationFrame(animate);
+                ctx.fillStyle = "rgba(0,0,0,0.2)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                if (Math.random() < 0.05) fireworks.push(new Firework());
+
+                fireworks.forEach((fw, index) => {
+                    if (!fw.exploded) {
+                        fw.update();
+                        ctx.fillStyle = "white";
+                        ctx.beginPath();
+                        ctx.arc(fw.x, fw.y, fw.size, 0, 2 * Math.PI);
+                        ctx.fill();
+                    } else {
+                        fw.particles.forEach(p => {
+                        p.x += Math.cos(p.angle) * p.speed;
+                        p.y += Math.sin(p.angle) * p.speed;
+                        p.alpha -= 0.02;
+
+                        ctx.fillStyle = `rgba(255, ${Math.random()*255}, 0, ${p.alpha})`;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, 2 * Math.PI);
+                        ctx.fill();
+                        });
+
+                        if (fw.particles.every(p => p.alpha <= 0)) fireworks.splice(index, 1);
+                    }
+                });
+            }
+
+            animate();
+        }
+
+
+        </script>
+
+
+</body>
+</html>
